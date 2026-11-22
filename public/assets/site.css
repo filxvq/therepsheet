@@ -733,3 +733,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* no sticky "Buy on" bar with the price on a phone */
 .ux-buybar{display:none!important}
+
+/* the "About this item" block: a quiet line you can open, not a box */
+.about-item{margin-top:14px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.about-item summary{padding:11px 2px}
+.about-item summary h2{font-size:14px;font-weight:600;color:var(--muted)}
+.about-item summary::after{width:7px;height:7px;border-color:var(--muted);opacity:.7}
+.about-body{padding:0 2px 6px}
