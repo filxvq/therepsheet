@@ -543,7 +543,7 @@ for (const a of AGENTS.filter((x) => !['kakobuy', 'usfans'].includes(x.id))) {
 }
 
 // ── sellers and the shipping calculator (src/extras.mjs) ──
-extraPages({ NAME, page, crumbs, write, price, buyUrl, AGENTS });
+extraPages({ NAME, page, crumbs, write, price, buyUrl, AGENTS, promoCard });
 
 // ── machine files ────────────────────────────────────────────────────────────
 fs.writeFileSync(path.join(DIST, 'search.json'), searchJson());

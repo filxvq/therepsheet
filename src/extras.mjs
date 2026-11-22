@@ -127,9 +127,10 @@ export function homeRow(NAME) {
   return `<section><div class="sec-head"><h2>${esc(c.rowTitle)}</h2><a class="sec-link" href="/sellers/">All ${SKLEPY.length} sellers →</a></div><div class="sx-okno">${NAV}<div class="sx-tor">${karty}</div>${NAV2}</div></section>${STRZALKI}`;
 }
 
-export function extraPages({ NAME, page, crumbs, write, price, buyUrl, AGENTS }) {
+export function extraPages({ NAME, page, crumbs, write, price, buyUrl, AGENTS, promoCard }) {
   const c = COPY[NAME];
-  const karta = (i, nazwa) => `<a class="sx-item" data-wd="${i.id}" href="${esc(buyUrl(i.id))}" target="_blank" rel="nofollow sponsored noopener"${nazwa ? ` data-q="${esc(i.t.toLowerCase())}"` : ''}><img src="${esc(i.img)}" alt="${esc(c.itemAlt(i.t))}" width="300" height="300" loading="lazy" referrerpolicy="no-referrer"><h3>${esc(i.t)}</h3><p><b data-cny="${i.cny}">${price(i.cny)}</b>${i.qc ? ` · QC ${i.qc}` : ''}</p></a>`;
+  const href = (s, i) => `/sellers/item/?${new URLSearchParams({ id: i.id, n: i.t, c: i.cny, i: i.img, s: s.name, sl: s.slug })}`;
+  const karta = (s, i, nazwa) => `<a class="sx-item" href="${esc(href(s, i))}" rel="nofollow"${nazwa ? ` data-q="${esc(i.t.toLowerCase())}"` : ''}><img src="${esc(i.img)}" alt="${esc(c.itemAlt(i.t))}" width="300" height="300" loading="lazy" referrerpolicy="no-referrer"><h3>${esc(i.t)}</h3><p><b data-cny="${i.cny}">${price(i.cny)}</b>${i.qc ? ` · QC ${i.qc}` : ''}</p></a>`;
   const staty = (s) => {
     const x = [];
     if (s.followers) x.push(`${liczba(s.followers)} followers`);
@@ -147,7 +148,7 @@ export function extraPages({ NAME, page, crumbs, write, price, buyUrl, AGENTS })
     const rzedy = SKLEPY.map((s) => {
       const z = wybor(s, 12), ile = itemy(s).length;
       return `<section class="sx-wiersz" data-q="${esc(s.name.toLowerCase())}"><div class="sx-glowa"><a href="/sellers/${s.slug}/">${s.logo ? `<img class="sx-logo" src="${esc(s.logo)}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">` : ''}<span><b>${esc(s.name)}</b><small>${esc(staty(s).join(' · '))}</small></span></a><a class="sx-pill" href="/sellers/${s.slug}/">View shop</a></div>
-<div class="sx-okno">${NAV}<div class="sx-tor">${z.map((i) => karta(i)).join('')}${ile > z.length ? `<a class="sx-item" href="/sellers/${s.slug}/"><span class="sx-reszta">View all<small>${liczba(ile)} items</small></span></a>` : ''}</div>${NAV2}</div></section>`;
+<div class="sx-okno">${NAV}<div class="sx-tor">${z.map((i) => karta(s, i)).join('')}${ile > z.length ? `<a class="sx-item" href="/sellers/${s.slug}/"><span class="sx-reszta">View all<small>${liczba(ile)} items</small></span></a>` : ''}</div>${NAV2}</div></section>`;
     }).join('\n');
     write('/sellers/', page({ title: c.listTitle(SKLEPY.length), desc: c.listDesc(SKLEPY.length), url: '/sellers/', jsonld: [ld], active: 'sellers',
       body: `${bc}<header class="head"><h1>${esc(c.h1)}</h1><p class="intro">${esc(c.intro)}</p></header>
@@ -162,7 +163,44 @@ export function extraPages({ NAME, page, crumbs, write, price, buyUrl, AGENTS })
     write(url, page({ title: c.shopTitle(s.name, lista.length), desc: c.shopDesc(s.name, lista.length, odCeny(s)), url, jsonld: [ld], active: 'sellers',
       body: `${bc}<header class="head sx-sklep">${s.logo ? `<img class="sx-logo" src="${esc(s.logo)}" alt="" width="64" height="64" referrerpolicy="no-referrer">` : ''}<div><h1>${esc(c.shopH1(s.name))}</h1><p class="count">${esc(staty(s).join(' · '))}${s.city ? ` · ${esc(s.city)}` : ''}</p></div></header>
 <p class="intro">Check the photos and QC before you buy. <a href="${esc(s.url)}" target="_blank" rel="nofollow noopener">Open the full shop on Weidian ↗</a></p>
-<div class="sx-siatka">${lista.map((i) => karta(i, true)).join('')}</div><p class="more"><a href="/sellers/">← All sellers</a></p>${ujawnij}` }));
+<div class="sx-siatka">${lista.map((i) => karta(s, i, true)).join('')}</div><p class="more"><a href="/sellers/">← All sellers</a></p>${ujawnij}` }));
+  }
+
+  // one item of a shop: the tile opens this instead of the agent, so the sign-up coupon sits next to the buy button.
+  // The item travels in the address (id, name, yuan price, photo, shop), so one file serves all of them.
+  {
+    const url = '/sellers/item/';
+    const [bc] = crumbs([[c.root, '/'], [c.crumb, '/sellers/']]);
+    const chev = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    const qcHref = NAME === 'TheQCFinder' ? '/check/?plat=weidian&id=' : 'https://theqcfinder.com/check/?plat=weidian&id=';
+    const qcText = NAME === 'TheQCFinder' ? 'See the QC photos for this item →' : 'Find QC photos of this item on TheQCFinder →';
+    write(url, page({ title: `Item from a Weidian shop | ${NAME}`, desc: 'An item from a Weidian shop with its price and a link to open it on your shopping agent.', url, noindex: true, active: 'sellers',
+      body: `${bc}<div class="product" id="sxP">
+  <div class="gallery"><div class="shot"><img id="sxImg" alt="" width="480" height="480" referrerpolicy="no-referrer"></div></div>
+  <div class="info">
+    <p class="kicker"><a id="sxSel" href="/sellers/">All sellers</a></p>
+    <h1 id="sxH1">Item</h1>
+    <p class="big-price"><span class="price" id="sxPrice" data-cny="0"></span></p>
+    <div class="buy-row">
+      <a class="btn-buy btn-xl" id="sxBuy" data-wd="0" href="${esc(buyUrl('0'))}" rel="nofollow sponsored noopener" target="_blank">View on <span class="agent-name">${esc(AGENTS[0].name)}</span> →</a>
+      <div class="others"><button type="button" class="others-btn" aria-expanded="false">Other agents ${chev}</button>
+        <div class="others-pop">${AGENTS.map((a) => `<a class="others-opt" data-agent-link="${a.id}" data-wd="0" href="${esc(buyUrl('0', a))}" rel="nofollow sponsored noopener" target="_blank"><img src="${a.logo}" alt="" width="22" height="22">${esc(a.name)}</a>`).join('')}</div></div>
+    </div>
+    ${promoCard()}
+    <p class="more"><a id="sxQc" href="${qcHref}"${NAME === 'TheQCFinder' ? '' : ' rel="noopener"'}>${qcText}</a></p>
+    <p class="more"><a id="sxBack" href="/sellers/">← All sellers</a></p>
+    ${ujawnij}
+  </div>
+</div>
+<script>(function(){var q=new URLSearchParams(location.search),id=q.get('id')||'',c=parseFloat(q.get('c')),img=q.get('i')||'',n=(q.get('n')||'').slice(0,200),sh=(q.get('s')||'').slice(0,80),sl=q.get('sl')||'';
+if(!/^\\d{6,14}$/.test(id)||!(c>0)||!n){location.replace('/sellers/');return;}
+var $=function(i){return document.getElementById(i);};
+document.title=n+' | '+sh+' | ${NAME}';
+$('sxH1').textContent=n;$('sxPrice').setAttribute('data-cny',c);
+if(/^https:\\/\\/[a-z0-9.-]*geilicdn\\.com\\//.test(img)){$('sxImg').src=img;$('sxImg').alt=n;}else{$('sxImg').hidden=true;}
+[].forEach.call(document.querySelectorAll('#sxP [data-wd]'),function(a){a.setAttribute('data-wd',id);});
+if(/^[a-z0-9-]+$/.test(sl)){$('sxSel').href='/sellers/'+sl+'/';$('sxSel').textContent=sh+' on Weidian';$('sxBack').href='/sellers/'+sl+'/';$('sxBack').textContent='← More from '+sh;}
+$('sxQc').href=$('sxQc').getAttribute('href')+id;})();</script>` }), { sitemap: false });
   }
 
   // the calculator
