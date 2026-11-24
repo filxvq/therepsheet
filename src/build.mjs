@@ -236,6 +236,8 @@ function write(url, html, { sitemap = true } = {}) {
   if (sitemap) { written.push(url); stamp(url, html); }
 }
 
+// the items a listing shows, as schema.org ItemList (the friend's spreadsheets have it on home and category pages)
+const itemList = (name, list) => ({ '@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + urlOf(p), name: p.name })) });
 function listing({ base, h1, title, desc, intro, list, crumb, active, extra = '' }) {
   const total = Math.max(1, Math.ceil(list.length / PER_PAGE));
   for (let k = 1; k <= total; k++) {
@@ -248,7 +250,7 @@ ${k === 1 && intro ? `<p class="intro">${esc(intro)}</p>` : ''}</header>
 ${k === 1 ? extra : ''}
 ${grid(list.slice((k - 1) * PER_PAGE, k * PER_PAGE))}
 ${pager(base, k, total)}`;
-    write(url, page({ title: k === 1 ? title : `${h1} – Page ${k} | ${NAME}`, desc: k === 1 ? desc : `Page ${k} of ${total}: more ${h1.toLowerCase()} from the rep spreadsheet, each with its price and agent links.`, url, body, active, jsonld: [bcld],
+    write(url, page({ title: k === 1 ? title : `${h1} – Page ${k} | ${NAME}`, desc: k === 1 ? desc : `Page ${k} of ${total}: more ${h1.toLowerCase()} from the rep spreadsheet, each with its price and agent links.`, url, body, active, jsonld: [bcld, itemList(h1, list.slice((k - 1) * PER_PAGE, k * PER_PAGE))],
       image: list[0] && imgOf(list[0]) }), { sitemap: k === 1 });
   }
 }
@@ -442,6 +444,7 @@ write('/favorites/', page({ title: `Your Favorite Reps | ${NAME}`, desc: 'The re
   const mix = (n) => { const groups = CATEGORIES.map((c) => byCat.get(c.id).slice(0, 12)), out = [];
     for (let i = 0; out.length < n && i < 12; i++) for (const g of groups) if (g[i] && out.length < n) out.push(g[i]);
     return out; };
+  const trending = mix(24);
   const withQc = products.filter((p) => qcOf(p).length).sort((a, b) => qcOf(b).length - qcOf(a).length);
 
   const body = `<section class="hero">
@@ -453,7 +456,7 @@ write('/favorites/', page({ title: `Your Favorite Reps | ${NAME}`, desc: 'The re
   ${promoCard()}
 </section>
 <section id="categories"><div class="sec-head"><h2>Shop Reps by Category</h2><a class="sec-link" href="/finds/">All reps →</a></div>${rail()}</section>
-<section class="home-first"><div class="sec-head"><h2>Best Reps Right Now</h2><a class="sec-link" href="/finds/">More →</a></div>${row(mix(24))}</section>
+<section class="home-first"><div class="sec-head"><h2>Best Reps Right Now</h2><a class="sec-link" href="/finds/">More →</a></div>${row(trending)}</section>
 ${homeRow(NAME)}
 ${withQc.length ? `<section><div class="sec-head"><h2>Reps With QC Photos</h2></div><p class="intro">Real warehouse photos from other buyers' orders, so you can see what actually arrives.</p>${row(withQc.slice(0, 16))}</section>` : ''}
 <section><div class="sec-head"><h2>Popular Rep Brands</h2><a class="sec-link" href="/brands/">All ${BRANDS.length} brands →</a></div><div class="chips">${BRANDS.slice(0, 24).map((b) => `<a href="/brands/${b.slug}/">${esc(b.name)} reps <b>${b.n}</b></a>`).join('')}</div></section>
@@ -466,7 +469,8 @@ ${withQc.length ? `<section><div class="sec-head"><h2>Reps With QC Photos</h2></
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, url: SITE + '/',
       potentialAction: { '@type': 'SearchAction', target: SITE + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
     { '@context': 'https://schema.org', '@type': 'Organization', name: NAME, url: SITE + '/', logo: SITE + '/assets/icon.svg' },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    itemList('Best Reps Right Now', trending)];
   write('/', page({ title: `Rep Spreadsheet ${YEAR}: ${ROUND}+ Rep Links & QC Photos | TheRepSheet`,
     desc: `The rep spreadsheet with ${COUNT} Weidian reps: shoes, hoodies, jackets, bags and more, with real prices, every colour and size, and QC photos from real orders.`,
     url: '/', body, jsonld: ld, image: imgOf(products[0]) }));

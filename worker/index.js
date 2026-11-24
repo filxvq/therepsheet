@@ -38,6 +38,11 @@ export default {
     if (pathname === '/api/track') return track(request, env.STATS);
     // every QC set of any listing, from the W2C QC API (worker/w2c.mjs), for /qc-check/
     if (pathname === '/api/w2c') return qcOwn(request, env, ctx);
-    return env.ASSETS.fetch(request);
+    // The asset server sends a temporary 307 when it adds the trailing slash (/shoes -> /shoes/) or drops index.html;
+    // search engines should see that move as permanent, so it goes out as a 301.
+    // (wrangler.jsonc runs this worker first for everything except /assets/* and /img/*.)
+    const res = await env.ASSETS.fetch(request);
+    if (res.status === 307 && res.headers.get('Location')) return new Response(null, { status: 301, headers: { Location: res.headers.get('Location') } });
+    return res;
   },
 };
