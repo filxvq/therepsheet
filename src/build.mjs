@@ -23,6 +23,7 @@ import { GUIDES } from './guides.mjs';
 import { HOME, FAQ, GUIDE, ABOUT } from './content.mjs';
 import { describe } from './describe.mjs';
 import { homeRow, extraPages } from './extras.mjs';
+import { toolsMenu, toolPages, TOOLS_TAB_ICON } from './tools.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -145,7 +146,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
     </div>
     <a class="signup" data-signup href="${defAgent.signup}" rel="nofollow sponsored noopener" target="_blank">Sign up to <span class="agent-name">${esc(defAgent.name)}</span> →</a>
   </div>
-  <nav class="wrap cats" aria-label="Categories"><a href="/"${url === '/' ? ' aria-current="page"' : ''}>All</a>${nav}<a href="/brands/"${active === 'brands' ? ' aria-current="page"' : ''}>Brands</a><a href="/qc-check/"${active === 'qc-check' ? ' aria-current="page"' : ''}>QC Check</a><a href="/sellers/"${active === 'sellers' ? ' aria-current="page"' : ''}>Sellers</a></nav>
+  <nav class="wrap cats" aria-label="Categories"><a href="/"${url === '/' ? ' aria-current="page"' : ''}>All</a>${nav}<a href="/brands/"${active === 'brands' ? ' aria-current="page"' : ''}>Brands</a><a href="/qc-check/"${active === 'qc-check' ? ' aria-current="page"' : ''}>QC Check</a><a href="/sellers/"${active === 'sellers' ? ' aria-current="page"' : ''}>Sellers</a><div class="nav-dd"><button type="button" class="nav-dd-btn"${(active === 'tools' || url.startsWith('/tools/')) ? ' aria-current="page"' : ''} aria-expanded="false" aria-haspopup="true">Tools ${ICON.chevron}</button><div class="nav-dd-pop" role="menu">${toolsMenu()}</div></div></nav>
 </header>
 <main class="wrap">
 ${body}
@@ -156,7 +157,7 @@ ${body}
       <div><a class="logo" href="/"><b>TheRep</b>Sheet<span>.com</span></a>
         <p>The rep spreadsheet for Weidian finds: ${COUNT} reps with live prices and direct links for six shopping agents. Updated ${UPDATED}.</p></div>
       <div><h3>Categories</h3>${CATEGORIES.map((c) => `<a href="/${c.id}/">${esc(c.reps)}</a>`).join('')}</div>
-      <div><h3>Quick links</h3><a href="/">Home</a><a href="/finds/">All reps</a><a href="/brands/">Reps by brand</a><a href="/how-to-buy/">How to buy reps</a><a href="/guides/">Rep guides</a><a href="/tools/link-converter/">Link converter</a><a href="/tools/shipping-calculator/">Shipping calculator</a><a href="/sellers/">Rep sellers</a><a href="/faq/">Rep FAQ</a><a href="/favorites/">Your favorites</a><a href="/about/">About</a><a data-signup href="${defAgent.signup}" rel="nofollow sponsored noopener" target="_blank">Sign up to <span class="agent-name">${esc(defAgent.name)}</span></a></div>
+      <div><h3>Quick links</h3><a href="/">Home</a><a href="/finds/">All reps</a><a href="/brands/">Reps by brand</a><a href="/how-to-buy/">How to buy reps</a><a href="/guides/">Rep guides</a><a href="/tools/link-converter/">Link converter</a><a href="/tools/shipping-calculator/">Shipping calculator</a><a href="/tools/agent-comparison/">Agent comparison</a><a href="/tools/image-search/">Search by photo</a><a href="/tools/size-estimator/">Size estimator</a><a href="/sellers/">Rep sellers</a><a href="/faq/">Rep FAQ</a><a href="/favorites/">Your favorites</a><a href="/about/">About</a><a data-signup href="${defAgent.signup}" rel="nofollow sponsored noopener" target="_blank">Sign up to <span class="agent-name">${esc(defAgent.name)}</span></a></div>
     </div>
     <div class="foot-brands foot-more"><h3>More from us</h3><div class="brand-cols"><a href="https://theqcfinder.com/" rel="noopener">TheQCFinder: find QC photos by link</a><a href="https://thelitbuyspreadsheets.com/" rel="noopener">Litbuy spreadsheet: 2,600+ finds with QC photos</a></div></div>
     <div class="foot-brands"><h3>Brands</h3><div class="brand-cols">${BRANDS.slice(0, 42).map((b) => `<a href="/brands/${b.slug}/">${esc(b.name)}</a>`).join('')}</div></div>
@@ -174,7 +175,7 @@ ${body}
   <a class="tab" href="/"${url === '/' ? ' aria-current="page"' : ''}>${TAB.home}<span>Home</span></a>
   <button type="button" class="tab" data-search-open>${TAB.search}<span>Search</span></button>
   <a class="tab tab-main" data-signup href="${defAgent.signup}" rel="nofollow sponsored noopener" target="_blank"><i>${TAB.gift}</i><span>Sign up</span></a>
-  <a class="tab" href="/favorites/">${TAB.heart}<span class="fav-count" hidden></span><span>Favorites</span></a>
+  <button type="button" class="tab" data-tools-open${(active === 'tools' || url.startsWith('/tools/')) ? ' aria-current="page"' : ''}>${TOOLS_TAB_ICON}<span>Tools</span></button>
   <a class="tab" href="/finds/"${active === 'finds' ? ' aria-current="page"' : ''}>${TAB.grid}<span>All reps</span></a>
 </nav>
 <script>window.TRS=${JSON.stringify({ agents: AGENTS.map(({ id, name, code, rate, signup, perk, logo, promo }) => ({ id, name, code, rate, signup, perk, logo, promo })), plane: ICO.plane, cny: CNY_FALLBACK, def: DEFAULT_AGENT, sv: searchVersion(), cats: Object.fromEntries(CATEGORIES.map((c) => [c.id, short(c)])) })}</script>
@@ -544,6 +545,7 @@ for (const a of AGENTS.filter((x) => !['kakobuy', 'usfans'].includes(x.id))) {
 
 // ── sellers and the shipping calculator (src/extras.mjs) ──
 extraPages({ NAME, page, crumbs, write, price, buyUrl, AGENTS, promoCard });
+toolPages({ NAME, page, crumbs, write, AGENTS });
 
 // ── machine files ────────────────────────────────────────────────────────────
 fs.writeFileSync(path.join(DIST, 'search.json'), searchJson());

@@ -370,6 +370,42 @@
 
   apply(); syncFavs(); drawFavs(); watch(document);
 
+  // ── tools: the header dropdown, the phone's Tools sheet, and what the photo search page needs ──
+  window.siteTools = {
+    ready: load,
+    rows: function () { return data || []; },
+    cats: T.cats || {},
+    cardHtml: cardHtml,
+    refresh: function (el) { apply(); syncFavs(); watch(el || document); }
+  };
+  (function () {
+    var dd = document.querySelector('.nav-dd');
+    if (dd) {
+      var btn = dd.querySelector('.nav-dd-btn'), pop = dd.querySelector('.nav-dd-pop');
+      var set = function (on) { dd.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+      // the dropdown is fixed so the category row's own scrolling never clips it; put it under its button
+      var place = function () { var r = btn.getBoundingClientRect(); pop.style.top = (r.bottom + 6) + 'px'; pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + 'px'; };
+      btn.addEventListener('click', function (e) { e.stopPropagation(); var on = !dd.classList.contains('open'); set(on); if (on) place(); });
+      document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+      window.addEventListener('resize', function () { if (dd.classList.contains('open')) place(); });
+      window.addEventListener('scroll', function () { if (dd.classList.contains('open')) set(false); }, { passive: true });
+    }
+    var open = null;
+    function close() { if (!open) return; var o = open; open = null; o.classList.remove('open'); document.documentElement.classList.remove('so-lock'); setTimeout(function () { o.remove(); }, 260); }
+    function show() {
+      var src = document.querySelector('.nav-dd-pop'); if (!src || open) return;
+      var o = document.createElement('div'); o.className = 'tsheet';
+      o.innerHTML = '<div class="tsheet-panel" role="dialog" aria-label="Tools"><div class="tsheet-grip"></div><p class="tsheet-title">Tools</p>' + src.innerHTML + '</div>';
+      document.body.appendChild(o); document.documentElement.classList.add('so-lock'); open = o;
+      void o.offsetWidth; o.classList.add('open');
+      o.addEventListener('click', function (e) { if (e.target === o || e.target.closest('a')) close(); });
+    }
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tools-open]'); if (b) { e.preventDefault(); show(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+
+
   // ── search: a window over the page (header button, Ctrl/⌘ K), and /search/?q= for all results ──
   var SHOW = 5, overlay = null, pick = -1;
   // search with a tolerance for typos: every word of the query must match something in the item name
