@@ -541,7 +541,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:640px){
   body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   /* the bar at the bottom has search and favorites, so the header is one row and scrolls away */
-  .top{position:relative}
+  .top{position:sticky}
   .top-row{flex-wrap:nowrap;height:56px;padding-top:0;padding-bottom:0}
   .top-row>.search,.top-row>.icon-btn{display:none}
   .logo{font-size:clamp(15px,4.7vw,18px);min-width:0}
