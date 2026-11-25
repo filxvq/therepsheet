@@ -40,13 +40,13 @@ export function describe(p, { cat, catList, brandList, usd, variants = [], qc = 
   // who makes it and where it sits among that brand's reps
   if (p.brand && brandList.length > 1) {
     const cheaper = brandList.filter((x) => x.cny < p.cny).length, n = brandList.length;
-    s.push(cheaper === 0 ? pick([`This is the most affordable of the ${n} ${p.brand} reps on TheRepSheet.`, `Of the ${n} ${p.brand} reps listed here, this one costs the least.`], id)
-      : cheaper === n - 1 ? pick([`It is the priciest of the ${n} ${p.brand} reps on TheRepSheet.`, `Of the ${n} ${p.brand} reps listed here, this one costs the most.`], id)
-      : pick([`${p.brand} has ${n} reps on TheRepSheet, and ${cheaper} of them cost less than this one.`, `Among the ${n} ${p.brand} reps in the spreadsheet, ${cheaper} are cheaper than this ${p.name}.`, `This ${p.name} sits at number ${cheaper + 1} of ${n} ${p.brand} reps when sorted by price.`], id));
+    s.push(cheaper === 0 ? pick([`This is the most affordable of the ${n} ${p.brand} reps on RepSpreadsheet.`, `Of the ${n} ${p.brand} reps listed here, this one costs the least.`], id)
+      : cheaper === n - 1 ? pick([`It is the priciest of the ${n} ${p.brand} reps on RepSpreadsheet.`, `Of the ${n} ${p.brand} reps listed here, this one costs the most.`], id)
+      : pick([`${p.brand} has ${n} reps on RepSpreadsheet, and ${cheaper} of them cost less than this one.`, `Among the ${n} ${p.brand} reps in the spreadsheet, ${cheaper} are cheaper than this ${p.name}.`, `This ${p.name} sits at number ${cheaper + 1} of ${n} ${p.brand} reps when sorted by price.`], id));
   } else if (p.brand) {
-    s.push(pick([`It is the only ${p.brand} rep on TheRepSheet so far.`, `This is currently the one ${p.brand} piece in the spreadsheet.`], id));
+    s.push(pick([`It is the only ${p.brand} rep on RepSpreadsheet so far.`, `This is currently the one ${p.brand} piece in the spreadsheet.`], id));
   } else {
-    s.push(pick([`The ${p.name} is listed under ${cat.name.toLowerCase()} in the rep spreadsheet.`, `You will find the ${p.name} among the ${catList.length} ${plural} on TheRepSheet.`], id));
+    s.push(pick([`The ${p.name} is listed under ${cat.name.toLowerCase()} in the rep spreadsheet.`, `You will find the ${p.name} among the ${catList.length} ${plural} on RepSpreadsheet.`], id));
   }
   // what the seller offers
   const colours = groupOf(variants, /colou?r|style|classification|model|scheme/), sizes = groupOf(variants, /size|yard|eur|length|dimension/);

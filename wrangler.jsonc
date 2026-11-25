@@ -4,9 +4,16 @@
   "name": "therepsheet",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
-  // only therepsheet.com serves the site; the workers.dev address would be a duplicate copy
+  // repspreadsheet.eu serves the site; therepsheet.com and both www hosts only redirect to it (worker/index.js).
+  // The workers.dev address would be a duplicate copy, so it is off.
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "repspreadsheet.eu", "custom_domain": true },
+    { "pattern": "www.repspreadsheet.eu", "custom_domain": true },
+    { "pattern": "therepsheet.com", "custom_domain": true },
+    { "pattern": "www.therepsheet.com", "custom_domain": true }
+  ],
   // the owner's traffic stats, shared with vetereps.com and the other site (worker/stats-d1.mjs)
   "d1_databases": [{ "binding": "STATS", "database_name": "site-stats", "database_id": "e69e4e3a-4f91-4acc-865b-5e4bf86cb6f5" }],
   "assets": {
@@ -14,6 +21,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/*", "!/assets/*", "!/img/*"]
+    // every request goes through the worker, so the old domain redirects photos and files too
+    "run_worker_first": true
   }
 }

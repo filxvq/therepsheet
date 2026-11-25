@@ -31,15 +31,15 @@ function wybor(s, ile) {
 const odCeny = (s) => Math.max(1, Math.round(Math.min(...itemy(s).map((i) => i.cny)) / KURS));
 
 const COPY = {
-  TheRepSheet: {
+  RepSpreadsheet: {
     root: 'Rep Spreadsheet', rowTitle: 'Trending Rep Sellers', crumb: 'Rep sellers', calcCrumb: 'Shipping calculator',
-    listTitle: (n) => `${n} Rep Sellers on Weidian: Shops & Prices | TheRepSheet`,
+    listTitle: (n) => `${n} Rep Sellers on Weidian: Shops & Prices | RepSpreadsheet`,
     listDesc: (n) => `${n} independent rep sellers on Weidian with their items, prices, followers and repeat-buyer rates. Open any item through your shopping agent.`,
     h1: 'Rep Sellers', intro: 'Weidian shops that are worth a look beyond the rep spreadsheet, the most followed first. Numbers come from each shop\'s own listing data.',
-    shopTitle: (s, n) => `${s} Reps: ${n} Items From This Weidian Seller | TheRepSheet`,
+    shopTitle: (s, n) => `${s} Reps: ${n} Items From This Weidian Seller | RepSpreadsheet`,
     shopDesc: (s, n, a) => `${n} reps from ${s} on Weidian, from $${a}. See each item's price and QC sets, and open it on your shopping agent.`,
     shopH1: (s) => `${s} Reps`, itemAlt: (t) => `${t} rep`,
-    calcTitle: 'Rep Shipping Calculator: Cost by Agent | TheRepSheet',
+    calcTitle: 'Rep Shipping Calculator: Cost by Agent | RepSpreadsheet',
     calcDesc: 'Estimate what your rep haul costs to ship to Poland or the US on six agents. Pick the items in the parcel or type its weight.',
     calcH1: 'Rep Haul Shipping Calculator', calcIntro: 'Add what is in your haul and compare the rough shipping price on six agents.',
   },

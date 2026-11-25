@@ -10,6 +10,7 @@
   "assets": { "directory": "./public", "not_found_handling": "none" },
   "routes": [
     { "pattern": "therepsheet.com/img/qc/*", "zone_name": "therepsheet.com" },
+    { "pattern": "repspreadsheet.eu/img/qc/*", "zone_name": "repspreadsheet.eu" },
     { "pattern": "theweidianspreadsheet.com/img/qc/*", "zone_name": "theweidianspreadsheet.com" },
     { "pattern": "theqcfinder.com/img/qc/*", "zone_name": "theqcfinder.com" }
   ]

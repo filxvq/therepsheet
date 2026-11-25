@@ -18,7 +18,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, NAME, CATEGORIES, AGENTS, DEFAULT_AGENT, CNY_FALLBACK, BRAND_PAGE_MIN, BRAND_CAT_MIN, PER_PAGE } from './config.mjs';
+import { SITE, NAME, DOMAIN, CATEGORIES, AGENTS, DEFAULT_AGENT, CNY_FALLBACK, BRAND_PAGE_MIN, BRAND_CAT_MIN, PER_PAGE } from './config.mjs';
 import { GUIDES } from './guides.mjs';
 import { HOME, FAQ, GUIDE, ABOUT } from './content.mjs';
 import { describe } from './describe.mjs';
@@ -134,7 +134,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
 <body>
 <header class="top">
   <div class="wrap top-row">
-    <a class="logo" href="/" aria-label="${NAME} home"><b>TheRep</b>Sheet<span>.com</span></a>
+    <a class="logo" href="/" aria-label="${NAME} home"><b>Rep</b>Spreadsheet<span>.eu</span></a>
     <button type="button" class="search" data-search-open aria-label="Search products">${ICON.search}<span>Search products…</span></button>
     <a class="icon-btn" href="/favorites/" aria-label="Favorites">${ICON.heart}<span class="fav-count" hidden></span></a>
     <div class="prefs">
@@ -154,7 +154,7 @@ ${body}
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="logo" href="/"><b>TheRep</b>Sheet<span>.com</span></a>
+      <div><a class="logo" href="/"><b>Rep</b>Spreadsheet<span>.eu</span></a>
         <p>The rep spreadsheet for Weidian finds: ${COUNT} reps with live prices and direct links for six shopping agents. Updated ${UPDATED}.</p></div>
       <div><h3>Categories</h3>${CATEGORIES.map((c) => `<a href="/${c.id}/">${esc(c.reps)}</a>`).join('')}</div>
       <div><h3>Quick links</h3><a href="/">Home</a><a href="/finds/">All reps</a><a href="/brands/">Reps by brand</a><a href="/how-to-buy/">How to buy reps</a><a href="/guides/">Rep guides</a><a href="/tools/link-converter/">Link converter</a><a href="/tools/shipping-calculator/">Shipping calculator</a><a href="/tools/agent-comparison/">Agent comparison</a><a href="/tools/image-search/">Search by photo</a><a href="/tools/size-estimator/">Size estimator</a><a href="/sellers/">Rep sellers</a><a href="/faq/">Rep FAQ</a><a href="/favorites/">Your favorites</a><a href="/about/">About</a><a data-signup href="${defAgent.signup}" rel="nofollow sponsored noopener" target="_blank">Sign up to <span class="agent-name">${esc(defAgent.name)}</span></a></div>
@@ -162,13 +162,13 @@ ${body}
     <div class="foot-brands foot-more"><h3>More from us</h3><div class="brand-cols"><a href="https://theqcfinder.com/" rel="noopener">TheQCFinder: find QC photos by link</a><a href="https://thelitbuyspreadsheets.com/" rel="noopener">Litbuy spreadsheet: 2,600+ finds with QC photos</a></div></div>
     <div class="foot-brands"><h3>Brands</h3><div class="brand-cols">${BRANDS.slice(0, 42).map((b) => `<a href="/brands/${b.slug}/">${esc(b.name)}</a>`).join('')}</div></div>
     <div class="foot-legal">
-      <p><b>Who runs this.</b> TheRepSheet is kept by a small group of buyers who order through these agents themselves. Finds are added by hand, prices follow the sellers' yuan prices at the live rate, and listings that go dead are taken off.</p>
-      <p><b>Disclaimer.</b> TheRepSheet is an independent catalog. It is not endorsed by or connected to Kakobuy, USFans, Hipobuy, Litbuy, Oopbuy, Acbuy, Weidian or any brand shown. Its only purpose is to help you find listings on third-party marketplaces.</p>
+      <p><b>How it works.</b> ${NAME} lists public Weidian listings. Prices follow the sellers' yuan prices at the live rate, and listings that go dead are taken off when the catalog is checked.</p>
+      <p><b>Disclaimer.</b> ${NAME} is an independent catalog. It is not endorsed by or connected to Kakobuy, USFans, Hipobuy, Litbuy, Oopbuy, Acbuy, Weidian or any brand shown. Its only purpose is to help you find listings on third-party marketplaces.</p>
       <p>We sell nothing, hold no stock, take no payments and are not part of any transaction. Every purchase is made by you, with the agent you choose, at your own discretion. Brand and product names appear only to identify what a listing is.</p>
       <p><b>Affiliate disclosure.</b> Some agent and sign-up links carry a referral code. It costs you nothing and pays for keeping the catalog up to date; it never changes the price of an item.</p>
       <p><b>External content.</b> We do not control and are not responsible for the content, accuracy or quality of items on external sites. Check the details on the agent's page before you order.</p>
     </div>
-    <p class="fine">© ${YEAR} therepsheet.com</p>
+    <p class="fine">© ${YEAR} ${DOMAIN}</p>
   </div>
 </footer>
 <nav class="tabbar" aria-label="Quick links">
@@ -462,7 +462,7 @@ ${withQc.length ? `<section><div class="sec-head"><h2>Reps With QC Photos</h2></
 <section><div class="sec-head"><h2>Popular Rep Brands</h2><a class="sec-link" href="/brands/">All ${BRANDS.length} brands →</a></div><div class="chips">${BRANDS.slice(0, 24).map((b) => `<a href="/brands/${b.slug}/">${esc(b.name)} reps <b>${b.n}</b></a>`).join('')}</div></section>
 <section class="split"><div class="prose"><h2>New to Reps?</h2><p>${esc(HOME.lead.replace('{COUNT}', COUNT))}</p>${HOME.what.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
 <div><h2>Three Steps to Your First Haul</h2><ol class="start">${HOME.start.map((s, i) => `<li><span class="num">${i + 1}</span><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></li>`).join('')}</ol></div></section>
-<section><h2>What Makes TheRepSheet Different</h2><div class="cards4">${HOME.why.map((s) => `<div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div></section>
+<section><h2>What Makes ${NAME} Different</h2><div class="cards4">${HOME.why.map((s) => `<div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div></section>
 <section><h2>Buying Reps, Step by Step</h2><ol class="steps">${GUIDE.steps.map((s) => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join('')}</ol><p class="more"><a href="/how-to-buy/">The full guide to buying reps →</a></p></section>
 <section><div class="sec-head"><h2>Rep Spreadsheet Guides</h2><a class="sec-link" href="/guides/">All guides →</a></div><ul class="guide-list">${GUIDES.slice(0, 6).map((g) => `<li><a href="/guides/${g.slug}/"><b>${esc(g.title)}</b><span>${esc(g.desc.slice(0, 110))}…</span></a></li>`).join('')}</ul></section>
 <section class="faq"><h2>Rep FAQ</h2>${FAQ.map((f) => `<details><summary>${esc(f.q)}</summary><div><p>${esc(f.a)}</p></div></details>`).join('')}</section>`;
@@ -471,7 +471,7 @@ ${withQc.length ? `<section><div class="sec-head"><h2>Reps With QC Photos</h2></
     { '@context': 'https://schema.org', '@type': 'Organization', name: NAME, url: SITE + '/', logo: SITE + '/assets/icon.svg' },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     itemList('Best Reps Right Now', trending)];
-  write('/', page({ title: `Rep Spreadsheet ${YEAR}: ${ROUND}+ Rep Links & QC Photos | TheRepSheet`,
+  write('/', page({ title: `Rep Spreadsheet ${YEAR}: ${ROUND}+ Rep Links & QC Photos | ${NAME}`,
     desc: `The rep spreadsheet with ${COUNT} Weidian reps: shoes, hoodies, jackets, bags and more, with real prices, every colour and size, and QC photos from real orders.`,
     url: '/', body, jsonld: ld, image: imgOf(products[0]) }));
 }

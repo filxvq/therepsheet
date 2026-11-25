@@ -1,5 +1,4 @@
-// Cloudflare Worker for therepsheet.com. Static files come straight from dist/ (wrangler.jsonc);
-// this only runs for /api/*. GET /api/rates gives market rates against USD for CNY, EUR and GBP,
+// Cloudflare Worker for repspreadsheet.eu (formerly therepsheet.com). Static files come from dist/ (wrangler.jsonc). GET /api/rates gives market rates against USD for CNY, EUR and GBP,
 // the same answer as api/rates.js on Vercel, cached at the edge for 6 hours.
 const WANT = ['CNY', 'EUR', 'GBP'];
 
@@ -30,9 +29,16 @@ async function rates(request, ctx) {
 import { track } from './stats-d1.mjs';
 import { qcOwn } from './qc-own.mjs';   // our own lookup (QCItems + GoodsQC), no third party's key
 
+// The site moved from therepsheet.com to repspreadsheet.eu on 2026-11-25: every old address, and www, goes to the same
+// path on the new domain with a permanent redirect, so search engines carry each page over to its new address.
+const HOME = 'repspreadsheet.eu';
+const OLD = new Set(['therepsheet.com', 'www.therepsheet.com', 'www.repspreadsheet.eu']);
+
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const u = new URL(request.url);
+    if (OLD.has(u.hostname)) return Response.redirect(`https://${HOME}${u.pathname}${u.search}`, 301);
+    const { pathname } = u;
     if (pathname.replace(/\/$/, '') === '/api/rates') return rates(request, ctx);
     // visits go into the owner's shared stats database, read at vetereps.com/stats
     if (pathname === '/api/track') return track(request, env.STATS);

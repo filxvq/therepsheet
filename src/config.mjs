@@ -1,7 +1,7 @@
 // Everything about the site that is not a product: its name, address, categories, agents.
-export const SITE = 'https://therepsheet.com';
-export const NAME = 'TheRepSheet';
-export const DOMAIN = 'therepsheet.com';
+export const SITE = 'https://repspreadsheet.eu';
+export const NAME = 'RepSpreadsheet';
+export const DOMAIN = 'repspreadsheet.eu';
 
 // [id in products.json, display name, plural used in titles ("Shoe Reps"), intro text]
 export const CATEGORIES = [

@@ -528,7 +528,7 @@
     var q0 = new URLSearchParams(location.search).get('q') || '';
     $('#searchTitle').textContent = q0 ? 'Results for “' + q0 + '”' : 'Search reps';
     var crumb = $('#searchCrumb'); if (crumb) crumb.textContent = q0 ? 'Search: “' + q0 + '”' : 'Search';
-    if (q0) document.title = 'Results for “' + q0 + '” | TheRepSheet';
+    if (q0) document.title = 'Results for “' + q0 + '” | RepSpreadsheet';
     load().then(function () {
       var hits = matches(q0);
       $('#searchCount').textContent = q0 ? hits.length + (hits.length === 1 ? ' rep' : ' reps') + ' found' : '';

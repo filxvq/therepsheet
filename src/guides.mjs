@@ -96,7 +96,7 @@ export const GUIDES = [
     title: 'Best Agents for Reps Compared',
     seo: 'Best Rep Agents 2026: Kakobuy vs USFans vs Others',
     desc: 'Kakobuy, USFans, Hipobuy, Litbuy, Oopbuy and Acbuy compared: exchange-rate margin, new-account coupons and what each is good for.',
-    intro: 'Every agent on TheRepSheet can buy every rep we list. They differ in how much they add to the yuan price, in their shipping lines and in the coupons new accounts get.',
+    intro: 'Every agent on RepSpreadsheet can buy every rep we list. They differ in how much they add to the yuan price, in their shipping lines and in the coupons new accounts get.',
     agentsTable: true,
     sections: [
       { h: 'Exchange-rate margin', p: ['Agents convert the seller\'s yuan price to dollars at their own rate, a little worse than the market rate. The table above shows the margin we measured for each agent; the prices on this site use it, so switching the agent at the top of the page shows the real difference.'] },
@@ -126,7 +126,7 @@ export const GUIDES = [
     sections: [
       { h: 'One item, several factories', p: ['Popular models are made by several factories. Each factory\'s version is a batch, often named after the factory. Batches differ in shape, materials, colours and details, and in price.'] },
       { h: 'Budget and top batches', p: ['Budget batches are cheaper and fine from a distance. Top batches cost more and get closer to retail in shape and materials. Which one is right depends on how much the details matter to you.'] },
-      { h: 'How to compare', p: ['Look at QC photos of each listing rather than the seller\'s stock photos, which are sometimes of a better batch. On TheRepSheet, rep pages show QC photos from real orders when there are some.'] },
+      { h: 'How to compare', p: ['Look at QC photos of each listing rather than the seller\'s stock photos, which are sometimes of a better batch. On RepSpreadsheet, rep pages show QC photos from real orders when there are some.'] },
     ],
   },
   {
@@ -150,7 +150,7 @@ export const GUIDES = [
     intro: 'Weidian is a Chinese marketplace owned by Tencent where many rep sellers run their shops. It is built for buyers in China, which is why a spreadsheet and an agent make it usable from abroad.',
     sections: [
       { h: 'Weidian links', p: ['A Weidian item link looks like weidian.com/item.html?itemID= followed by a number. That number identifies the item; agents use it to open the same listing on their site.'] },
-      { h: 'Finding items', p: ['Searching Weidian directly is hard without Chinese. Spreadsheets like TheRepSheet list items with English names, prices and photos, and open them straight in your agent.'] },
+      { h: 'Finding items', p: ['Searching Weidian directly is hard without Chinese. Spreadsheets like RepSpreadsheet list items with English names, prices and photos, and open them straight in your agent.'] },
       { h: 'Converting a link', p: ['If you have a Weidian link from somewhere else, paste it into our link converter to get the same item on Kakobuy, USFans or another agent.'] },
       { h: 'Checking a seller', p: ['Look at QC photos from other buyers and at how long the seller has been around. A listing with QC photos from real orders is a safer first order than one without.'] },
     ],
