@@ -37,7 +37,8 @@ const OLD = new Set(['therepsheet.com', 'www.therepsheet.com', 'www.repspreadshe
 export default {
   async fetch(request, env, ctx) {
     const u = new URL(request.url);
-    if (OLD.has(u.hostname)) return Response.redirect(`https://${HOME}${u.pathname}${u.search}`, 301);
+    // old hosts, www, and plain http all go to https://repspreadsheet.eu in one hop
+    if (OLD.has(u.hostname) || u.protocol === 'http:') return Response.redirect(`https://${HOME}${u.pathname}${u.search}`, 301);
     const { pathname } = u;
     if (pathname.replace(/\/$/, '') === '/api/rates') return rates(request, ctx);
     // visits go into the owner's shared stats database, read at vetereps.com/stats
