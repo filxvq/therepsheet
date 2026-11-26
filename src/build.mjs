@@ -159,7 +159,7 @@ ${body}
       <div><h3>Categories</h3>${CATEGORIES.map((c) => `<a href="/${c.id}/">${esc(c.reps)}</a>`).join('')}</div>
       <div><h3>Quick links</h3><a href="/">Home</a><a href="/finds/">All reps</a><a href="/brands/">Reps by brand</a><a href="/how-to-buy/">How to buy reps</a><a href="/guides/">Rep guides</a><a href="/tools/link-converter/">Link converter</a><a href="/tools/shipping-calculator/">Shipping calculator</a><a href="/tools/agent-comparison/">Agent comparison</a><a href="/tools/image-search/">Search by photo</a><a href="/tools/size-estimator/">Size estimator</a><a href="/sellers/">Rep sellers</a><a href="/faq/">Rep FAQ</a><a href="/favorites/">Your favorites</a><a href="/about/">About</a><a data-signup href="${defAgent.signup}" rel="nofollow sponsored noopener" target="_blank">Sign up to <span class="agent-name">${esc(defAgent.name)}</span></a></div>
     </div>
-    <div class="foot-brands foot-more"><h3>More from us</h3><div class="brand-cols"><a href="https://theqcfinder.com/" rel="noopener">TheQCFinder: find QC photos by link</a><a href="https://thelitbuyspreadsheets.com/" rel="noopener">Litbuy spreadsheet: 2,600+ finds with QC photos</a></div></div>
+    <div class="foot-brands foot-more"><h3>More from us</h3><div class="brand-cols"><a href="https://theqcfinder.com/" rel="noopener">TheQCFinder: find QC photos by link</a></div></div>
     <div class="foot-brands"><h3>Brands</h3><div class="brand-cols">${BRANDS.slice(0, 42).map((b) => `<a href="/brands/${b.slug}/">${esc(b.name)}</a>`).join('')}</div></div>
     <div class="foot-legal">
       <p><b>How it works.</b> ${NAME} lists public Weidian listings. Prices follow the sellers' yuan prices at the live rate, and listings that go dead are taken off when the catalog is checked.</p>
